@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo Management</title>
+    <style>
+        .error { color: red; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+<h1>Lịch làm việc của tôi</h1>
+
+<form th:action="@{/add}" th:object="${todo}" method="post">
+    <div>
+        <label>Nội dung:</label>
+        <input type="text" th:field="*{content}">
+        <p class="error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></p>
+    </div>
+
+    <div>
+        <label>Hạn chót:</label>
+        <input type="date" th:field="*{dueDate}">
+        <p class="error" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></p>
+    </div>
+
+    <div>
+        <label>Mức độ ưu tiên:</label>
+        <select th:field="*{priority}">
+            <option value="LOW">Thấp</option>
+            <option value="MEDIUM">Trung bình</option>
+            <option value="HIGH">Cao</option>
+        </select>
+    </div>
+
+    <button type="submit">Lưu công việc</button>
+</form>
+
+<hr>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Công việc</th>
+        <th>Hạn chót</th>
+        <th>Ưu tiên</th>
+        <th>Trạng thái</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="t : ${todos}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.content}"></td>
+        <td th:text="${t.dueDate}"></td>
+        <td th:text="${t.priority}"></td>
+        <td th:text="${t.status}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
