@@ -17,10 +17,10 @@ public class Todo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Nội dung không được bỏ trống")
+    @NotBlank(message = "{err.notBlank}")
     private String content;
 
-    @FutureOrPresent(message = "Ngày hết hạn phải từ hôm nay trở đi")
+    @FutureOrPresent(message = "{err.future}")
     private LocalDate dueDate;
 
     private String status = "PENDING";

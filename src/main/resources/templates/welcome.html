@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+</head>
+<body style="text-align: center; margin-top: 100px;">
+<h2>Todo App</h2>
+<p style="color:red;" th:if="${error}" th:text="${error}"></p>
+
+<form th:action="@{/login}" method="post">
+    <label>Nhập tên chủ sở hữu / Enter Owner Name:</label><br><br>
+    <input type="text" name="ownerName" placeholder="Tên của bạn..." required/>
+    <button type="submit">Bắt đầu / Start</button>
+</form>
+</body>
+</html>

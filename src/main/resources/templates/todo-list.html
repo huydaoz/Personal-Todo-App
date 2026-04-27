@@ -4,49 +4,61 @@
     <meta charset="UTF-8">
     <title>Todo Management</title>
     <style>
-        .error { color: red; }
+        .error { color: red; font-size: 0.9em; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; }
     </style>
 </head>
 <body>
-<h1>Lịch làm việc của tôi</h1>
-
-<form th:action="@{/add}" th:object="${todo}" method="post">
+<div class="header-bar">
+    <h2><span th:text="#{app.title}"></span> <span th:text="${session.ownerName}" style="color: blue;"></span></h2>
     <div>
-        <label>Nội dung:</label>
-        <input type="text" th:field="*{content}">
-        <p class="error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></p>
+        <a th:href="@{/todos(lang='vi')}">🇻🇳 Tiếng Việt</a> |
+        <a th:href="@{/todos(lang='en')}">🇬🇧 English</a> |
+        <a th:href="@{/logout}">Thoát</a>
     </div>
+</div>
 
-    <div>
-        <label>Hạn chót:</label>
-        <input type="date" th:field="*{dueDate}">
-        <p class="error" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></p>
-    </div>
+<fieldset>
+    <legend th:text="#{btn.save}"></legend>
+    <form th:action="@{/todos/save}" th:object="${todo}" method="post">
+        <input type="hidden" th:field="*{id}" />
 
-    <div>
-        <label>Mức độ ưu tiên:</label>
-        <select th:field="*{priority}">
-            <option value="LOW">Thấp</option>
-            <option value="MEDIUM">Trung bình</option>
-            <option value="HIGH">Cao</option>
-        </select>
-    </div>
+        <div style="margin-bottom: 10px;">
+            <label th:text="#{form.content}"></label>
+            <input type="text" th:field="*{content}">
+            <span class="error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></span>
+        </div>
 
-    <button type="submit">Lưu công việc</button>
-</form>
+        <div style="margin-bottom: 10px;">
+            <label th:text="#{form.dueDate}"></label>
+            <input type="date" th:field="*{dueDate}">
+            <span class="error" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></span>
+        </div>
 
-<hr>
+        <div style="margin-bottom: 10px;">
+            <label th:text="#{form.priority}"></label>
+            <select th:field="*{priority}">
+                <option value="LOW">LOW</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="HIGH">HIGH</option>
+            </select>
+        </div>
+
+        <button type="submit" th:text="#{btn.save}"></button>
+        <a th:href="@{/todos}" th:if="${todo.id != null}" style="margin-left: 10px;">Hủy Sửa / Cancel</a>
+    </form>
+</fieldset>
 
 <table>
     <thead>
     <tr>
-        <th>ID</th>
-        <th>Công việc</th>
-        <th>Hạn chót</th>
-        <th>Ưu tiên</th>
-        <th>Trạng thái</th>
+        <th th:text="#{table.id}"></th>
+        <th th:text="#{table.content}"></th>
+        <th th:text="#{table.dueDate}"></th>
+        <th th:text="#{table.priority}"></th>
+        <th th:text="#{table.action}"></th>
     </tr>
     </thead>
     <tbody>
@@ -55,7 +67,12 @@
         <td th:text="${t.content}"></td>
         <td th:text="${t.dueDate}"></td>
         <td th:text="${t.priority}"></td>
-        <td th:text="${t.status}"></td>
+        <td>
+            <a th:href="@{/todos/edit/{id}(id=${t.id})}" th:text="#{btn.edit}"></a> |
+            <a th:href="@{/todos/delete/{id}(id=${t.id})}"
+               th:onclick="'return confirm(\'' + #{msg.confirm.delete} + '\');'"
+               th:text="#{btn.delete}" style="color: red;"></a>
+        </td>
     </tr>
     </tbody>
 </table>
